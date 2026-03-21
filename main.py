@@ -1,8 +1,10 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 import pickle
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
 model = pickle.load(open("model.pkl", "rb"))
@@ -20,9 +22,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+from fastapi.responses import FileResponse
+
 @app.get("/")
-def home():
-    return {"message": "API is running"}
+def serve_home():
+    return FileResponse("static/index.html")
 
 @app.post("/predict")
 def predict(data: InputText):
