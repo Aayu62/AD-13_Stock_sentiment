@@ -2,21 +2,27 @@
 <html>
 <head>
     <title>Company Sentiment Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-    <h2>Company Sentiment Analyzer</h2>
+    <div class="container">
+        <h1>📊 Company Sentiment Analyzer</h1>
 
-    <textarea id="inputText" rows="10" cols="50" placeholder="Enter multiple tweets (one per line)"></textarea>
-    <br><br>
+        <textarea id="inputText" placeholder="Enter tweets (one per line)..."></textarea>
 
-    <button onclick="analyze()">Analyze Sentiment</button>
+        <button onclick="analyze()">Analyze Sentiment</button>
 
-    <h3>Results:</h3>
-    <div id="results"></div>
+        <div class="card">
+            <h3>Results</h3>
+            <div id="results"></div>
+        </div>
 
-    <h3>Summary:</h3>
-    <div id="summary"></div>
+        <div class="card">
+            <h3>Summary</h3>
+            <div id="summary"></div>
+        </div>
+    </div>
 
     <script src="/static/script.js"></script>
 

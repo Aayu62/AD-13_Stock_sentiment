@@ -15,12 +15,13 @@ async function analyze() {
 
     let resultHTML = "";
     data.results.forEach(item => {
-        resultHTML += `<p><b>${item.text}</b> → ${item.sentiment}</p>`;
+        const cls = item.sentiment === "Positive" ? "positive" : "negative";
+        resultHTML += `<p><b>${item.text}</b> → <span class="${cls}">${item.sentiment}</span></p>`;
     });
 
     document.getElementById("results").innerHTML = resultHTML;
 
     document.getElementById("summary").innerHTML =
-        `Positive: ${data.summary.positive_percent}% <br>
-         Negative: ${data.summary.negative_percent}%`;
+        `<b>Positive:</b> ${data.summary.positive_percent}% <br>
+         <b>Negative:</b> ${data.summary.negative_percent}%`;
 }
