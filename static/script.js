@@ -1,27 +1,45 @@
-async function analyze() {
+﻿async function analyze() {
     const input = document.getElementById("inputText").value;
+    const texts = input.split("\n").map(line => line.trim()).filter(line => line !== "");
 
-    const texts = input.split("\n").filter(line => line.trim() !== "");
+    if (texts.length === 0) {
+        document.getElementById("results").innerHTML = "<p>Please enter at least one line of text.</p>";
+        document.getElementById("summary").innerHTML = "";
+        return;
+    }
 
-    const response = await fetch("https://ad-13-stock-sentiment.onrender.com/predict", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ texts: texts })
-    });
+    document.getElementById("results").innerHTML = "<p>Analyzing...</p>";
+    document.getElementById("summary").innerHTML = "";
 
-    const data = await response.json();
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ texts: texts })
+        });
 
-    let resultHTML = "";
-    data.results.forEach(item => {
-        const cls = item.sentiment === "Positive" ? "positive" : "negative";
-        resultHTML += `<p><b>${item.text}</b> → <span class="${cls}">${item.sentiment}</span></p>`;
-    });
+        if (!response.ok) {
+            const errorBody = await response.json().catch(() => null);
+            const message = errorBody?.detail || "Unable to analyze sentiment.";
+            throw new Error(message);
+        }
 
-    document.getElementById("results").innerHTML = resultHTML;
+        const data = await response.json();
 
-    document.getElementById("summary").innerHTML =
-        `<b>Positive:</b> ${data.summary.positive_percent}% <br>
-         <b>Negative:</b> ${data.summary.negative_percent}%`;
+        let resultHTML = "";
+        data.results.forEach(item => {
+            const cls = item.sentiment === "Positive" ? "positive" : "negative";
+            resultHTML += `<p><b>${item.text}</b> → <span class="${cls}">${item.sentiment}</span></p>`;
+        });
+
+        document.getElementById("results").innerHTML = resultHTML;
+        document.getElementById("summary").innerHTML =
+            `<b>Positive:</b> ${data.summary.positive_percent}% <br>
+             <b>Negative:</b> ${data.summary.negative_percent}%`;
+    } catch (error) {
+        document.getElementById("results").innerHTML = `<p class="error">Error: ${error.message}</p>`;
+        document.getElementById("summary").innerHTML = "";
+    }
 }

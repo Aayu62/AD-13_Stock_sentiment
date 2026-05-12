@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+ENV/
+*.sqlite3
+.idea/
+.vscode/
+model.pkl
+vectorizer.pkl
+requirements.txt.tmp
+.DS_Store
